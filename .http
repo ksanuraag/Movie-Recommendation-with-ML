@@ -1,0 +1,100 @@
+### User Registration
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "password": "password123",
+    "first_name": "Test",
+    "last_name": "User",
+    "email": "testuser@example.com"
+}
+
+### User Login
+POST http://127.0.0.1:8000/api/login/
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "password": "password123"
+}
+
+### Profile View
+GET http://127.0.0.1:8000/api/profile/
+Authorization: Bearer <ACCESS_TOKEN>
+
+### List Movies
+GET http://127.0.0.1:8000/api/list_movie/
+
+### Single Movie
+GET http://127.0.0.1:8000/api/single_movie/1
+
+### Search Movie
+GET http://127.0.0.1:8000/api/search_item/?q=action
+
+### Add Movie (Admin)
+POST http://127.0.0.1:8000/api/create_movie/
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+    "title": "New Movie",
+    "description": "Movie description",
+    "category_id": [1],
+    "release_date": "2025-10-23",
+    "movie_director": "Director Name",
+    "language": "English"
+}
+
+### Update Movie (Admin)
+PUT http://127.0.0.1:8000/api/update_movie/1
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+    "title": "Updated Movie Title"
+}
+
+### Delete Movie (Admin)
+DELETE http://127.0.0.1:8000/api/delete_movie/1
+Authorization: Bearer <ACCESS_TOKEN>
+
+### Add Review
+POST http://127.0.0.1:8000/api/add_review/1/
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+    "rating": 5,
+    "title": "Great Movie",
+    "comment": "Really enjoyed it!"
+}
+
+### Update Review
+PUT http://127.0.0.1:8000/api/update_review/1/
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+    "comment": "Updated comment"
+}
+
+### Delete Review
+DELETE http://127.0.0.1:8000/api/delete_review/1/
+Authorization: Bearer <ACCESS_TOKEN>
+
+### Movie Reviews
+GET http://127.0.0.1:8000/api/movie_review/1/
+
+### Mark Movie as Watched
+POST http://127.0.0.1:8000/api/watched_movies/
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{
+    "movie_id": 1
+}
+
+### Recommendations
+GET http://127.0.0.1:8000/api/recommendations/
+Authorization: Bearer <ACCESS_TOKEN>
